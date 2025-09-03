@@ -1,0 +1,163 @@
+{
+  "simulated_networks": [
+    {
+      "bssid": "AA:BB:CC:DD:EE:FF",
+      "essid": "HomeNetwork",
+      "channel": 11,
+      "signal": -42,
+      "encryption": "WPA2",
+      "wps": false,
+      "clients": [
+        {"mac": "12:34:56:78:9A:BC", "signal": -45}
+      ],
+      "vendor": "TP-Link",
+      "security_level": "MODERADO",
+      "notes": "Red doméstica típica con WPA2"
+    },
+    {
+      "bssid": "11:22:33:44:55:66",
+      "essid": "OfficeWiFi",
+      "channel": 6,
+      "signal": -65,
+      "encryption": "WPA2",
+      "wps": false,
+      "clients": [
+        {"mac": "AA:BB:CC:DD:EE:11", "signal": -60},
+        {"mac": "AA:BB:CC:DD:EE:22", "signal": -68}
+      ],
+      "vendor": "Cisco",
+      "security_level": "ALTO",
+      "notes": "Red empresarial con seguridad reforzada"
+    },
+    {
+      "bssid": "77:88:99:AA:BB:CC",
+      "essid": "FreeWiFi",
+      "channel": 1,
+      "signal": -58,
+      "encryption": "Open",
+      "wps": false,
+      "clients": [
+        {"mac": "FF:EE:DD:CC:BB:AA", "signal": -55},
+        {"mac": "FF:EE:DD:CC:BB:BB", "signal": -62},
+        {"mac": "FF:EE:DD:CC:BB:CC", "signal": -59}
+      ],
+      "vendor": "Linksys",
+      "security_level": "CRÍTICO",
+      "notes": "Red abierta - Sin cifrado"
+    },
+    {
+      "bssid": "88:99:AA:BB:CC:DD",
+      "essid": "OldRouter",
+      "channel": 3,
+      "signal": -72,
+      "encryption": "WEP",
+      "wps": false,
+      "clients": [
+        {"mac": "11:11:11:11:11:11", "signal": -75}
+      ],
+      "vendor": "D-Link",
+      "security_level": "CRÍTICO",
+      "notes": "Router antiguo con WEP - Muy vulnerable"
+    },
+    {
+      "bssid": "99:AA:BB:CC:DD:EE",
+      "essid": "SmartHome_2024",
+      "channel": 9,
+      "signal": -48,
+      "encryption": "WPA3",
+      "wps": true,
+      "clients": [
+        {"mac": "22:33:44:55:66:77", "signal": -50},
+        {"mac": "22:33:44:55:66:88", "signal": -52}
+      ],
+      "vendor": "ASUS",
+      "security_level": "MUY ALTO",
+      "notes": "Router moderno con WPA3 y WPS habilitado"
+    },
+    {
+      "bssid": "AA:11:BB:22:CC:33",
+      "essid": "NETGEAR_Guest",
+      "channel": 13,
+      "signal": -63,
+      "encryption": "WPA2",
+      "wps": true,
+      "clients": [],
+      "vendor": "Netgear",
+      "security_level": "MODERADO",
+      "notes": "Red de invitados con WPS vulnerable"
+    }
+  ],
+  "sample_handshakes": [
+    {
+      "filename": "homeNetwork_handshake.cap",
+      "ssid": "HomeNetwork",
+      "bssid": "AA:BB:CC:DD:EE:FF",
+      "encryption": "WPA2",
+      "status": "COMPLETO",
+      "packets": 4,
+      "client": "12:34:56:78:9A:BC",
+      "password": "HomeNetwork2023",
+      "capture_time": "2024-01-15 10:30:45"
+    },
+    {
+      "filename": "officeWifi_handshake.cap",
+      "ssid": "OfficeWiFi",
+      "bssid": "11:22:33:44:55:66",
+      "encryption": "WPA2",
+      "status": "INCOMPLETO",
+      "packets": 2,
+      "client": "AA:BB:CC:DD:EE:11",
+      "password": null,
+      "capture_time": "2024-01-15 11:15:20"
+    }
+  ],
+  "attack_scenarios": [
+    {
+      "target": "HomeNetwork",
+      "type": "Dictionary Attack",
+      "success_rate": 85,
+      "estimated_time": "2-4 horas",
+      "requirements": ["Handshake completo", "Diccionario basado en SSID"],
+      "tools": ["aircrack-ng", "hashcat"]
+    },
+    {
+      "target": "OldRouter",
+      "type": "WEP Attack",
+      "success_rate": 98,
+      "estimated_time": "5-15 minutos",
+      "requirements": ["20,000+ IVs únicos"],
+      "tools": ["aircrack-ng"]
+    },
+    {
+      "target": "NETGEAR_Guest",
+      "type": "WPS PIN Attack",
+      "success_rate": 70,
+      "estimated_time": "4-8 horas",
+      "requirements": ["WPS habilitado", "Sin rate limiting"],
+      "tools": ["reaver", "bully", "pixiedust"]
+    }
+  ],
+  "common_vulnerabilities": [
+    {
+      "vulnerability": "Contraseñas por defecto",
+      "affected_vendors": ["TP-Link", "D-Link", "Linksys", "Netgear"],
+      "examples": ["admin/admin", "admin/password", "root/toor"],
+      "severity": "ALTA",
+      "mitigation": "Cambiar credenciales por defecto inmediatamente"
+    },
+    {
+      "vulnerability": "WPS habilitado",
+      "affected_vendors": ["Netgear", "ASUS", "algunos TP-Link"],
+      "examples": ["PIN brute force", "Pixie dust attack"],
+      "severity": "ALTA",
+      "mitigation": "Deshabilitar WPS completamente"
+    },
+    {
+      "vulnerability": "Cifrado WEP",
+      "affected_vendors": ["Routers antiguos (todos los vendors)"],
+      "examples": ["IV collision attack", "FMS attack"],
+      "severity": "CRÍTICA",
+      "mitigation": "Actualizar a WPA2/WPA3"
+    }
+  ]
+}
